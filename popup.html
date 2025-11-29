@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Ester AI v5.0</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="main-header">
+    <h1>🤖 Ester AI <span class="version">v5.0</span></h1>
+    <div class="header-actions">
+      <button id="pickerBtn" class="icon-btn" title="Pick Element">🎯</button>
+      <button id="clearRulesBtn" class="icon-btn" title="Clear Rules">🧹</button>
+    </div>
+  </header>
+
+  <!-- Tab Navigation -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="chat">💬 Chat</button>
+    <button class="tab-btn" data-tab="actions">⚡ Actions</button>
+    <button class="tab-btn" data-tab="history">📋 History</button>
+    <button class="tab-btn" data-tab="tools">🔧 Tools</button>
+  </nav>
+
+  <!-- Tab Content Container -->
+  <div class="tab-content-container">
+    
+    <!-- CHAT TAB -->
+    <div id="tab-chat" class="tab-content active">
+      <div id="chatHistory" class="chat-history"></div>
+      <div id="typing" class="typing-indicator hidden">Ester AI is thinking...</div>
+      <footer class="chat-footer">
+        <input type="text" id="messageInput" placeholder="Tell me what to do..." autocomplete="off">
+        <button id="sendBtn" class="send-btn">Send</button>
+      </footer>
+    </div>
+
+    <!-- ACTIONS TAB -->
+    <div id="tab-actions" class="tab-content">
+      <div class="action-grid">
+        <h3>Quick Macros</h3>
+        <button class="macro-btn" data-macro="clean_page">🧹 Clean Page</button>
+        <button class="macro-btn" data-macro="focus_content">🎯 Focus Content</button>
+        <button class="macro-btn" data-macro="remove_distractions">🚫 Remove Distractions</button>
+        <button class="macro-btn" data-macro="dark_mode">🌙 Dark Mode</button>
+        <button class="macro-btn" data-macro="increase_font">🔤 Increase Font</button>
+        <button class="macro-btn" data-macro="hide_sidebars">📏 Hide Sidebars</button>
+        <button class="macro-btn" data-macro="show_only_images">🖼️ Show Only Images</button>
+        <button class="macro-btn" data-macro="show_only_videos">🎬 Show Only Videos</button>
+        <button class="macro-btn" data-macro="extract_article">📰 Extract Article</button>
+        
+        <h3 style="margin-top: 20px;">Extract Data</h3>
+        <button id="extractMediaBtn" class="action-btn">🎬 Extract Media URLs</button>
+        <button id="findByTextBtn" class="action-btn">🔍 Find by Text</button>
+        
+        <h3 style="margin-top: 20px;">Page Control</h3>
+        <button id="reloadPageBtn" class="action-btn">🔄 Reload Page</button>
+        <button id="scrollTopBtn" class="action-btn">⬆️ Scroll to Top</button>
+      </div>
+    </div>
+
+    <!-- HISTORY TAB -->
+    <div id="tab-history" class="tab-content">
+      <div class="history-container">
+        <div class="history-header">
+          <h3>Action History</h3>
+          <button id="clearHistoryBtn" class="small-btn">Clear</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <p class="empty-state">No actions yet</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOOLS TAB -->
+    <div id="tab-tools" class="tab-content">
+      <div class="tools-container">
+        <h3>CSS Injection</h3>
+        <textarea id="cssInput" placeholder="Enter CSS code..." rows="4"></textarea>
+        <button id="injectCssBtn" class="tool-btn">Inject CSS</button>
+
+        <h3>JavaScript Execution</h3>
+        <textarea id="jsInput" placeholder="Enter JavaScript code..." rows="4"></textarea>
+        <button id="executeJsBtn" class="tool-btn">Execute JS</button>
+
+        <h3>Filter Content</h3>
+        <div class="filter-group">
+          <label>Price Range:</label>
+          <input type="number" id="minPrice" placeholder="Min" style="width: 80px;">
+          <input type="number" id="maxPrice" placeholder="Max" style="width: 80px;">
+          <button id="filterPriceBtn" class="tool-btn">Filter</button>
+        </div>
+
+        <div class="filter-group">
+          <label>Hide by Text:</label>
+          <input type="text" id="hideText" placeholder="Text to hide">
+          <button id="hideTextBtn" class="tool-btn">Hide</button>
+        </div>
+
+        <h3>Settings</h3>
+        <div class="api-key-group">
+          <label>Gemini API Key:</label>
+          <input type="password" id="apiKeyInput" placeholder="Enter your API key">
+          <button id="saveApiKeyBtn" class="tool-btn">Save Key</button>
+        </div>
+        <label class="checkbox-label">
+          <input type="checkbox" id="observerToggle" checked>
+          <span>MutationObserver (Auto-remove dynamic content)</span>
+        </label>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

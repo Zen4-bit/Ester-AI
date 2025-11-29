@@ -1,0 +1,35 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   ESTER AI v5.0 - CONTENT CSS
+   Element Picker Styles
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Picker Highlighter */
+#ester-picker-highlighter {
+  position: absolute;
+  background: rgba(52, 152, 219, 0.2);
+  border: 2px solid #3498db;
+  pointer-events: none;
+  z-index: 2147483647;
+  transition: all 0.1s ease;
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+}
+
+#ester-picker-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2147483646;
+  cursor: crosshair;
+  pointer-events: none;
+}
+
+/* Ensure picker elements are always visible */
+#ester-picker-highlighter,
+#ester-picker-overlay {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
